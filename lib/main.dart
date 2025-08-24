@@ -177,9 +177,3 @@ class _MyAppState extends State<MyApp> {
         });
   }
 }
-
-// void callbackDispatcher() {
-//   Workmanager().executeTask((task, inputData) async {
-//     await BackgroundTracking.instance.startTracking();
-//     return Future.value(true);
-//   });
