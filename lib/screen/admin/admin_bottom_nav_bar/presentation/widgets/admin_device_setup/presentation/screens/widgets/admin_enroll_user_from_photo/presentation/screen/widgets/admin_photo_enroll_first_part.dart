@@ -1,0 +1,141 @@
+import 'package:biometrics/global/constants.dart';
+import 'package:biometrics/screen/admin/admin_bottom_nav_bar/presentation/widgets/admin_device_setup/presentation/screens/widgets/admin_enroll_user_from_photo/presentation/bloc/admin_photo_enroll_bloc.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+class AdminPhotoEnrollFirstPart extends StatelessWidget {
+  const AdminPhotoEnrollFirstPart({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final photoContr = BlocProvider.of<AdminPhotoEnrollBloc>(context);
+    return Column(
+      children: [
+        SizedBox(
+          height: 20.h,
+        ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Container(
+              height: 50.h,
+              padding: EdgeInsets.symmetric(horizontal: 15.w),
+              // width: 170.w,
+              decoration: BoxDecoration(
+                  color: Colors.grey.withOpacity(0.2),
+                  borderRadius: BorderRadius.circular(10.r)),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  Text(
+                    "Status",
+                    style: GoogleFonts.roboto(),
+                  ),
+                  SizedBox(
+                    width: 35.w,
+                  ),
+                  ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxWidth: 150.w,
+                    ),
+                    child: BlocBuilder<AdminPhotoEnrollBloc,
+                        AdminPhotoEnrollState>(
+                      builder: (context, state) {
+                        return Text(
+                          photoContr.status,
+                          style: GoogleFonts.roboto(
+                              color: photoContr.isSuccess
+                                  ? Colors.green
+                                  : Colors.red,
+                              fontWeight: FontWeight.w500),
+                        );
+                      },
+                    ),
+                  )
+                ],
+              ),
+            ),
+          ],
+        ),
+        SizedBox(
+          height: 20.h,
+        ),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 20.h),
+            child: Row(
+              children: [
+                Text(
+                  "Serial No. ",
+                  style: GoogleFonts.roboto(),
+                ),
+                SizedBox(
+                  width: 20.w,
+                ),
+                BlocConsumer<AdminPhotoEnrollBloc, AdminPhotoEnrollState>(
+                  listener: (context, state) {
+                    if (state is AdminPhotoEnrollGotAllDeviceErrorState) {
+                      AppConstants.customSnackBar(
+                          ctx: context, msg: state.msg, isSuccess: false);
+                    }
+                  },
+                  builder: (context, state) {
+                    return DropdownMenu(
+                        width: 250.w,
+                        hintText: "Select Device",
+                        onSelected: (value) => photoContr.add(
+                            AdminPhotoEnrollDeviceSelectedEvent(data: value)),
+                        controller: photoContr.deviceController,
+                        // inputDecorationTheme: InputDecorationTheme(),
+                        dropdownMenuEntries: photoContr.deviceList.isNotEmpty
+                            ? List.generate(
+                                photoContr.deviceList.length,
+                                (index) {
+                                  final data = photoContr.deviceList[index];
+                                  return DropdownMenuEntry(
+                                      value: data,
+                                      label:
+                                          "${data["Device_Name"]} - ${data["Device_SerialNo"]}");
+                                },
+                              )
+                            : const [DropdownMenuEntry(value: "", label: "")]);
+                  },
+                )
+              ],
+            ),
+          ),
+        ),
+        SizedBox(
+          height: 20.h,
+        ),
+        BlocConsumer<AdminPhotoEnrollBloc, AdminPhotoEnrollState>(
+          listener: (context, state) {
+            if (state is AdminPhotoEnrollDeviceNotSelectedErrorState) {
+              AppConstants.customSnackBar(
+                  ctx: context, msg: state.msg, isSuccess: false);
+            } else if (state is AdminPhotoEnrollConnectedErrorState) {
+              AppConstants.customSnackBar(
+                  ctx: context, msg: state.msg, isSuccess: false);
+            }
+          },
+          builder: (context, state) {
+            if (state is AdminPhotoEnrollConnectingState) {
+              return const Center(
+                child: CircularProgressIndicator(),
+              );
+            }
+            return AppConstants.customSingleButtons(
+                onPressed: () {
+                  photoContr.add(AdminPhotoEnrollConnectClickedEvent());
+                },
+                hint: "Connect",
+                width: 330.w);
+          },
+        )
+      ],
+    );
+  }
+}
