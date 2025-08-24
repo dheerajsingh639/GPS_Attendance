@@ -1,6 +1,6 @@
 {
-    "name": "realtime_attendance",
-    "short_name": "realtime_attendance",
+    "name": "GPS_Attendance",
+    "short_name": "GPS_Attendance",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

@@ -1,4 +1,4 @@
-# realtime_attendance
+# GPS_Attendance
 
 A new Flutter project.
 
