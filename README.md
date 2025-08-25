@@ -55,9 +55,13 @@ The **GSP Attendent App** is a **Flutter-based online biometric attendance syste
 
 ### 📸 App Screenshots  
 
-<img width="418" height="592" alt="1" src="https://github.com/user-attachments/assets/83f50927-1e0e-4ad7-828d-d1db3819dc0c" />
-<img width="418" height="592" alt="2" src="https://github.com/user-attachments/assets/c4d0bc47-61dc-46b8-9260-54cbe3f14828" />
-<img width="418" height="592" alt="3" src="https://github.com/user-attachments/assets/95cd5562-0d54-4fac-be9e-b81dccb44b88" />
+### 📸 App Screenshots  
+
+<img width="418" height="592" alt="1" src="https://github.com/user-attachments/assets/edac8c13-c0ac-4524-9c1b-58dc00dd970a" />
+<img width="418" height="592" alt="2" src="https://github.com/user-attachments/assets/b39454b0-3422-4232-9536-e1ab0dcac9c5" />
+<img width="418" height="592" alt="3" src="https://github.com/user-attachments/assets/432b9511-184f-4789-a68c-018fb3f4715b" />
+<img width="418" height="592" alt="4" src="https://github.com/user-attachments/assets/6b870f48-92eb-4d42-afae-20f16004dde5" />
+<img width="1920" height="1080" alt="Screenshot (377)" src="https://github.com/user-attachments/assets/af6d85a1-464f-45d5-b16e-a0251cf9c0c8" />
 
 ---
 
